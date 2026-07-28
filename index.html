@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omsri Bompelli — Analytics &amp; AI</title>
+<meta name="description" content="Omsri Bompelli — Analytics graduate student building AI-powered tools that turn messy data into decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#201134;
+    --paper:#F6EFE4;
+    --amber:#F2A93B;
+    --coral:#F0603A;
+    --plum:#2E1633;
+    --teal:#1F7A6C;
+    --line:rgba(32,17,52,0.14);
+    --max:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 32px;
+  }
+  :focus-visible{
+    outline:3px solid var(--coral);
+    outline-offset:3px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(246,239,228,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  .brand{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:20px;
+  }
+  .navlinks{
+    display:flex;
+    gap:28px;
+    font-size:14px;
+    font-weight:500;
+  }
+  .navlinks a{
+    text-decoration:none;
+    opacity:0.75;
+    transition:opacity .2s;
+  }
+  .navlinks a:hover{opacity:1;}
+  .navcta{
+    background:var(--ink);
+    color:var(--paper) !important;
+    padding:9px 18px;
+    border-radius:100px;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  @media (max-width:720px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:90px 0 70px;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--coral);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;
+    background:var(--coral);
+    border-radius:50%;
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(44px,7vw,84px);
+    line-height:1.02;
+    max-width:900px;
+  }
+  .hero h1 .accent{
+    color:var(--coral);
+    font-style:normal;
+    font-weight:500;
+  }
+  .hero-sub{
+    max-width:600px;
+    font-size:19px;
+    line-height:1.6;
+    margin-top:26px;
+    color:rgba(32,17,52,0.78);
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    margin-top:38px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:15px;
+    text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(32,17,52,0.25);
+  }
+  .btn-ghost{
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{
+    transform:translateY(-2px);
+    background:var(--ink);
+    color:var(--paper);
+  }
+
+  /* ---------- JOURNEY (signature element) ---------- */
+  .journey{
+    background:var(--ink);
+    color:var(--paper);
+    padding:80px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .journey-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:60px;
+    flex-wrap:wrap;
+  }
+  .journey-head h2{
+    font-size:clamp(28px,4vw,44px);
+    color:var(--paper);
+  }
+  .journey-head p{
+    max-width:340px;
+    font-size:15px;
+    opacity:0.65;
+    margin:0;
+  }
+  .path{
+    position:relative;
+  }
+  .path svg{
+    position:absolute;
+    top:34px;
+    left:0;
+    width:100%;
+    height:6px;
+    z-index:0;
+  }
+  .stops{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+    position:relative;
+    z-index:1;
+  }
+  .stop{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .stop-dot{
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--amber);
+    border:3px solid var(--ink);
+    box-shadow:0 0 0 2px var(--amber);
+  }
+  .stop:nth-child(4) .stop-dot{background:var(--coral);box-shadow:0 0 0 2px var(--coral);}
+  .stop-year{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    opacity:0.55;
+    letter-spacing:0.04em;
+  }
+  .stop-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+  }
+  .stop-desc{
+    font-size:14px;
+    line-height:1.55;
+    opacity:0.72;
+  }
+  @media (max-width:820px){
+    .stops{grid-template-columns:1fr;gap:34px;}
+    .path svg{display:none;}
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:100px 0;
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:64px;
+    align-items:start;
+  }
+  .about-mark{
+    aspect-ratio:1;
+    border-radius:28px;
+    background:linear-gradient(150deg,var(--amber),var(--coral));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .about-mark::after{
+    content:"OB";
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:min(20vw,140px);
+    color:rgba(246,239,228,0.92);
+    letter-spacing:-0.04em;
+  }
+  .about h2{
+    font-size:clamp(30px,4vw,42px);
+    margin-bottom:24px;
+  }
+  .about p{
+    font-size:17px;
+    line-height:1.75;
+    color:rgba(32,17,52,0.82);
+    margin-bottom:18px;
+  }
+  .about p:last-child{margin-bottom:0;}
+  .pullquote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:22px;
+    color:var(--coral);
+    line-height:1.4;
+    margin:28px 0;
+    border-left:3px solid var(--coral);
+    padding-left:22px;
+  }
+  @media (max-width:820px){
+    .about-grid{grid-template-columns:1fr;gap:36px;}
+    .about-mark{max-width:220px;}
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:48px;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-size:clamp(30px,4vw,42px);
+  }
+  .section-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    color:var(--coral);
+  }
+  .projects{padding:60px 0 100px;}
+  .project{
+    display:grid;
+    grid-template-columns:1fr 1.4fr;
+    gap:48px;
+    padding:44px 0;
+    border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .project:last-child{border-bottom:1px solid var(--line);}
+  .project-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--teal);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-bottom:10px;
+    display:block;
+  }
+  .project-heading-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .project h3{
+    font-size:26px;
+    line-height:1.2;
+    margin-bottom:14px;
+  }
+  .project-links{
+    display:flex;
+    gap:10px;
+    flex-shrink:0;
+  }
+  .project-links a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    text-decoration:none;
+    color:var(--ink);
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:100px;
+    transition:background .2s, color .2s;
+  }
+  .project-links a:hover{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .project p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:rgba(32,17,52,0.78);
+    margin:0 0 18px;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    background:rgba(32,17,52,0.06);
+    padding:6px 12px;
+    border-radius:100px;
+    border:1px solid var(--line);
+  }
+  @media (max-width:820px){
+    .project{grid-template-columns:1fr;gap:20px;}
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .experience{
+    background:rgba(32,17,52,0.04);
+    padding:90px 0;
+  }
+  .xp-row{
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    padding:28px 0;
+    border-top:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .xp-row:last-child{border-bottom:1px solid var(--line);}
+  .xp-left{max-width:720px;}
+  .xp-role{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:20px;
+    margin-bottom:6px;
+  }
+  .xp-org{
+    font-size:14px;
+    color:var(--teal);
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  .xp-desc{
+    font-size:14.5px;
+    line-height:1.7;
+    color:rgba(32,17,52,0.75);
+  }
+  .xp-bullets{
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .xp-bullets li{
+    font-size:14.5px;
+    line-height:1.65;
+    color:rgba(32,17,52,0.78);
+    padding-left:20px;
+    position:relative;
+    margin-bottom:10px;
+  }
+  .xp-bullets li:last-child{margin-bottom:0;}
+  .xp-bullets li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--coral);
+  }
+  .xp-time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    opacity:0.6;
+    white-space:nowrap;
+    padding-top:4px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills{padding:90px 0;}
+  .skill-groups{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:36px;
+    margin-top:40px;
+  }
+  .skill-group-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--coral);
+    margin-bottom:16px;
+  }
+  .skill-chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  @media (max-width:820px){
+    .skill-groups{grid-template-columns:1fr;}
+  }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    background:var(--plum);
+    color:var(--paper);
+    padding:90px 0 40px;
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:32px;
+    margin-bottom:60px;
+  }
+  footer h2{
+    color:var(--paper);
+    font-size:clamp(32px,5vw,56px);
+    max-width:600px;
+    line-height:1.05;
+  }
+  footer .btn-primary{
+    background:var(--amber);
+    color:var(--plum);
+  }
+  .footer-links{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-size:14px;
+  }
+  .footer-links a{
+    text-decoration:none;
+    opacity:0.7;
+    transition:opacity .2s;
+  }
+  .footer-links a:hover{opacity:1;}
+  .footer-bottom{
+    border-top:1px solid rgba(246,239,228,0.15);
+    padding-top:24px;
+    font-size:13px;
+    opacity:0.5;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Omsri Bompelli</div>
+    <div class="navlinks">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#skills">Toolkit</a>
+    </div>
+    <a class="navcta" href="mailto:omsrirao14@gmail.com">Say hello</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal">Hi, I am</div>
+    <h1 class="reveal">Omsri Bompelli.<br><span class="accent">I bring ideas to life with code.</span></h1>
+    <p class="hero-sub reveal">
+      I'm an MPS Analytics candidate at Northeastern, with a mechanical engineering background
+      from IIT Jodhpur. Currently focused on data analytics, and building agentic AI systems
+      that hold up in the real world.
+    </p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="#work">See what I've built</a>
+      <a class="btn btn-ghost" href="mailto:omsrirao14@gmail.com">omsrirao14@gmail.com</a>
+    </div>
+  </div>
+</header>
+
+<section class="experience" id="education" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Education</h2>
+      <span class="section-num">2 degrees</span>
+    </div>
+
+    <div class="xp-row reveal">
+      <div class="xp-left">
+        <div class="xp-role">Master of Professional Studies — Analytics</div>
+        <div class="xp-org">Northeastern University, College of Professional Studies · Boston, MA</div>
+        <div class="xp-desc">Coursework: Enterprise Analytics &amp; Decision Modeling, Intermediate Analytics, Data Visualization, Data Mining, Data Management &amp; Big Data.</div>
+      </div>
+      <div class="xp-time">Sep 2025 – Present</div>
+    </div>
+
+    <div class="xp-row reveal">
+      <div class="xp-left">
+        <div class="xp-role">Bachelor of Technology — Mechanical Engineering</div>
+        <div class="xp-org">Indian Institute of Technology, Jodhpur</div>
+        <div class="xp-desc">One of India's premier engineering institutes. Built the systems-thinking foundation I now apply to data pipelines and agentic workflows.</div>
+      </div>
+      <div class="xp-time">Dec 2020 – May 2024</div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Where I've worked</h2>
+      <span class="section-num">3 roles</span>
+    </div>
+
+    <div class="xp-row reveal">
+      <div class="xp-left">
+        <div class="xp-role">Senior Associate, Business Strategy &amp; Analytics</div>
+        <div class="xp-org">EasyInsights (ET Medialabs, acquired by McKinsey &amp; Company, Mar 2025) · Noida, India</div>
+        <ul class="xp-bullets">
+          <li>Built and owned 14 Power BI dashboards across 5 client accounts (up to 3 concurrently), reporting roughly $181K/month of ad spend — reviewed weekly by client CEOs and CMOs, and internally by our CMO and Director.</li>
+          <li>Wrote the SQL pipelines behind them, consolidating 14 ad and marketplace platforms into one reporting model of about 25 fields each and 7,000 rows a day, replacing manual exports the team had assembled by hand.</li>
+          <li>Ran keyword analysis and managed bids across all 5 accounts on Google, Meta, and marketplace platforms, taking return on ad spend from about 1.2x to 2.5x in three months.</li>
+          <li>Launched advertising analytics for 4 marketplace platforms the company hadn't worked with before, defining the metrics and building the reporting from scratch.</li>
+          <li>Automated the weekly reporting cycle, raising analyst coverage from 1 client account to 3.</li>
+          <li>Built revenue gap-to-target and budget headroom reports, plus product-level analysis driving stocking decisions.</li>
+          <li>Analyzed multi-brand ad data in Excel to segment audiences, pinpoint funnel drop-off, and surface non-converting spend.</li>
+        </ul>
+      </div>
+      <div class="xp-time">Jun 2024 – Aug 2025</div>
+    </div>
+
+    <div class="xp-row reveal">
+      <div class="xp-left">
+        <div class="xp-role">Full Stack Developer Intern</div>
+        <div class="xp-org">Connect Dot Corp · Remote</div>
+        <ul class="xp-bullets">
+          <li>Built the backend APIs and MongoDB data layer powering several production web portals.</li>
+          <li>Turned stakeholder requirements into shipped, user-facing features on tutoring and e-commerce platforms.</li>
+        </ul>
+      </div>
+      <div class="xp-time">Jun – Aug 2023</div>
+    </div>
+
+    <div class="xp-row reveal">
+      <div class="xp-left">
+        <div class="xp-role">Software Development Intern</div>
+        <div class="xp-org">Dacby Technologies · Remote</div>
+        <ul class="xp-bullets">
+          <li>Implemented the application's search feature and the data retrieval workflows behind it.</li>
+          <li>Validated backend APIs with Postman, checking response correctness and behavior under load before release.</li>
+        </ul>
+      </div>
+      <div class="xp-time">Jun – Jul 2022</div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Things I've built</h2>
+      <span class="section-num">03 projects</span>
+    </div>
+
+    <div class="project reveal">
+      <div>
+        <span class="project-label">Flagship · RAG + Agentic AI</span>
+        <div class="project-heading-row">
+          <h3>AI Job Market Intelligence Agent</h3>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Code</a>
+            <a href="#" target="_blank" rel="noopener">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p>
+          Built an end-to-end pipeline that scrapes LinkedIn postings with Apify, then pulls
+          structured fields out of unstructured job descriptions using a custom regex-based
+          NER extractor. Layered a RAG chatbot on top with sentence-transformer embeddings and
+          a FAISS vector store, using Google Gemini to answer questions grounded in the retrieved
+          postings. Tuned prompts and retrieval so answers stay tied to real postings. Deployed
+          as a Streamlit app with interactive Plotly dashboards.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">RAG</span><span class="tag">FAISS</span>
+          <span class="tag">Sentence-Transformers</span><span class="tag">Gemini LLM</span>
+          <span class="tag">NLP / NER</span><span class="tag">Apify</span>
+          <span class="tag">Streamlit</span><span class="tag">Plotly</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div>
+        <span class="project-label">Flagship · Autonomous Agents</span>
+        <div class="project-heading-row">
+          <h3>Natural Language to SQL Agent</h3>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Code</a>
+            <a href="#" target="_blank" rel="noopener">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p>
+          Built a 5-node LangGraph agent that converts plain English into SQL, executes it,
+          inspects the result, and rewrites its own query when one fails. The self-correction
+          loop is the core of the project: the agent evaluates its own output instead of
+          handing back a broken query. Each agent step is exposed so users can follow how it
+          reached an answer. Built with LangChain, tool calling, and SQLite.
+        </p>
+        <div class="tags">
+          <span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Agentic AI</span>
+          <span class="tag">Tool Calling</span><span class="tag">Self-Correction</span>
+          <span class="tag">SQLite</span><span class="tag">Streamlit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div>
+        <span class="project-label">Applied Analytics</span>
+        <div class="project-heading-row">
+          <h3>Boston 311 Service Request Analysis</h3>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p>
+          Analyzed 200K+ Boston 311 service requests from 2015 to 2019 to predict how long
+          each would take to resolve, comparing logistic regression, linear regression, and
+          LASSO for feature selection. Adjusted neighborhood comparisons for population to
+          find areas receiving slower service, and delivered an executive-level presentation
+          of the findings. Built in R with ggplot2 and dplyr.
+        </p>
+        <div class="tags">
+          <span class="tag">R</span><span class="tag">ggplot2</span><span class="tag">dplyr</span>
+          <span class="tag">LASSO Regression</span><span class="tag">Logistic Regression</span><span class="tag">EDA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-mark reveal"></div>
+    <div class="reveal">
+      <h2>A bit more about how I think.</h2>
+      <p>
+        I'm a curious person at heart, and honestly, I just love to code. That's really what
+        pulled me into this field in the first place. I started out on the data analysis and
+        prediction side: regression, classification, the usual machine learning fundamentals.
+      </p>
+      <p class="pullquote">
+        "Somewhere along the way, prediction stopped being enough. I wanted to build something that could reason."
+      </p>
+      <p>
+        That's what pulled me toward AI agents. I got fascinated with how they're actually built,
+        not just prompting a model, but giving it memory, tools, and a way to check its own work.
+        I've been building with them since: a self-correcting SQL agent, a RAG chatbot grounded
+        on real data instead of guesses.
+      </p>
+      <p>
+        I'm always happy to connect with people working on similar problems, or just curious about
+        this stuff too. Feel free to reach out.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>What I build with</h2>
+      <span class="section-num">toolkit</span>
+    </div>
+    <div class="skill-groups reveal" style="grid-template-columns:repeat(2,1fr);">
+      <div>
+        <div class="skill-group-title">Languages &amp; Querying</div>
+        <div class="skill-chip-row">
+          <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">C++</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">BI &amp; Visualization</div>
+        <div class="skill-chip-row">
+          <span class="tag">Power BI (DAX)</span><span class="tag">Tableau</span><span class="tag">Spotfire</span>
+          <span class="tag">Looker</span><span class="tag">Excel (Solver, VBA)</span><span class="tag">R Shiny</span>
+          <span class="tag">Plotly</span><span class="tag">GA4</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Data Engineering</div>
+        <div class="skill-chip-row">
+          <span class="tag">ETL Pipelines</span><span class="tag">Data Modeling</span><span class="tag">Data Warehousing</span>
+          <span class="tag">Alteryx</span><span class="tag">REST APIs</span><span class="tag">Postman</span>
+          <span class="tag">MongoDB</span><span class="tag">Git</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Analytics Methods</div>
+        <div class="skill-chip-row">
+          <span class="tag">Statistical Analysis</span><span class="tag">Supervised &amp; Unsupervised ML</span>
+          <span class="tag">Regression</span><span class="tag">Classification</span><span class="tag">Clustering</span>
+          <span class="tag">Time Series Forecasting</span><span class="tag">A/B Testing</span>
+          <span class="tag">Hypothesis Testing</span><span class="tag">EDA</span>
+        </div>
+      </div>
+      <div style="grid-column:1 / -1;">
+        <div class="skill-group-title">Libraries &amp; Frameworks</div>
+        <div class="skill-chip-row">
+          <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span>
+          <span class="tag">PySpark</span><span class="tag">ggplot2</span><span class="tag">dplyr</span>
+          <span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">RAG Pipelines</span>
+          <span class="tag">FAISS</span><span class="tag">Sentence-Transformers</span><span class="tag">Prompt Engineering</span>
+          <span class="tag">OpenAI &amp; Gemini APIs</span><span class="tag">Jupyter</span><span class="tag">RStudio</span>
+          <span class="tag">Streamlit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top reveal">
+      <h2>Have a role where messy data needs a home? Let's talk.</h2>
+      <a class="btn btn-primary" href="mailto:omsrirao14@gmail.com">omsrirao14@gmail.com</a>
+    </div>
+    <div class="footer-links reveal">
+      <a href="mailto:omsrirao14@gmail.com">Email</a>
+      <a href="tel:+18574260744">+1 (857) 426-0744</a>
+      <a href="https://linkedin.com/in/omsri-bompelli" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/om-sri" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-bottom">
+      omsribompelli.com — Boston, MA
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
